@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LKPD-5 Masalah PtLSV</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef4f6;--card:#fff;--ink:#12323d;--line:#a9c3cb;--acc:#0b6e77;--box:#ffd45c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2027;--card:#172e37;--ink:#e6f1f3;--line:#3d606b;--acc:#63cbd1;--box:#c99a1e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.2}h2{border-bottom:4px solid var(--acc);margin-top:40px;font-size:1.25rem}h3{font-size:1.05rem}
+.s{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0}
+label{display:block;margin:10px 0 2px}
+textarea,input,select{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px;field-sizing:content}
+textarea{min-height:44px;resize:vertical}
+svg{width:100%;height:auto;color:var(--ink)}
+button{font:inherit;padding:10px 16px;margin:4px 8px 4px 0;border:0;border-radius:4px;background:var(--acc);color:var(--card);cursor:pointer}
+:focus-visible{outline:3px solid var(--box)}
+button:disabled{opacity:.4;cursor:default}nav{text-align:center;margin:16px 0}
+@media print{nav{display:none}section[hidden]{display:block!important}section+section{break-before:page}:root{--bg:#fff;--card:#fff;--ink:#000}button{display:none}.s{break-inside:avoid}}
+</style></head><body><main>
+<h1>LKPD-5: Menyelesaikan Masalah Pertidaksamaan Linear Satu Variabel</h1>
+<p><b>Petunjuk:</b> baca masalah dengan teliti, diskusikan, lalu tulis alasan pada setiap jawaban.</p>
+<div id="app"></div>
+<nav><button id="prev">Sebelumnya</button><span id="info"></span> <button id="next">Berikutnya</button></nav>
+<p><button id="pdf">Simpan sebagai PDF</button><button id="del">Hapus semua jawaban</button></p>
+</main>
+<script>
+let n=0,f=0,h='';
+const add=s=>h+=s, H=t=>add(`${f++?'</section><section>':''}<h2>${t}</h2>`), K=t=>add(`<h3>${t}</h3>`), P=t=>add(`<p>${t}</p>`);
+const Q=(...a)=>a.forEach(t=>add(`<label for="q${n}">${t}</label><textarea id="q${n++}"></textarea>`));
+const G=(title,a)=>{add(`<div class="s"><b>${title}</b>`);Q(...a);add('</div>')};
+const S=(label,opts)=>add(`<label for="q${n}">${label}</label><select id="q${n++}">${['',...opts].map(o=>`<option value="${o}">${o||'— pilih —'}</option>`).join('')}</select>`);
+const lines=[];
+function L(title,a,b,extra=[]){
+ const nums=Array.from({length:b-a+1},(_,i)=>a+i),i=n;
+ add(`<div class="s"><b>${title}</b><div id="g${i}"></div>`);
+ S('Titik batas',[...nums.map(String),...extra]);S('Jenis bulatan',['kosong','penuh']);S('Arah arsiran',['kiri','kanan']);
+ add('</div>');lines.push({i,a,b,nums});
+}
+function draw(){for(const{i,a,b,nums}of lines){
+ const[p,k,d]=[0,1,2].map(j=>document.getElementById('q'+(i+j)).value),x=v=>20+(v-a)*360/(b-a);
+ let s='<svg viewBox="0 0 400 55" role="img" aria-label="Garis bilangan"><path d="M5 20H395" stroke="currentColor"/>';
+ nums.forEach(v=>s+=`<path d="M${x(v)} 15v10" stroke="currentColor"/><text x="${x(v)}" y="45" text-anchor="middle" font-size="11" fill="currentColor">${String(v).replace('-','−')}</text>`);
+ if(p){if(d)s+=`<path d="M${x(+p)} 20H${d==='kiri'?5:395}" stroke="var(--acc)" stroke-width="5"/>`;
+  if(k)s+=`<circle cx="${x(+p)}" cy="20" r="7" stroke="var(--acc)" stroke-width="3" fill="${k==='penuh'?'var(--acc)':'var(--card)'}"/>`}
+ document.getElementById('g'+i).innerHTML=s+'</svg>';
+}}
+const rows=(list,f,fn)=>list.forEach((e,i)=>G(`${i+1}. ${e}`,f));
+
+add('<section>');
+G('Identitas kelompok',['Nama kelompok','Anggota']);
+H('Tahap 1: Orientasi pada Masalah');
+P('Syarat menjadi Pramuka Penggalang: usia di bawah 16 tahun. Kamu belajar di SMP selama 3 tahun, dan setelah itu masih memenuhi syarat. Misalkan x = usia kamu ketika masuk SMP.');
+S('Pertidaksamaan yang tepat',['x + 3 > 16','x + 3 < 16','x + 3 ≥ 16','x + 3 ≤ 16']);
+Q('Alasan','Diketahui','Ditanyakan');
+H('Tahap 2: Penyelidikan');
+K('Kegiatan 1: Uji Sifat Pertidaksamaan');
+P('Lakukan setiap operasi pada kedua bilangan dalam 4 > 2.');
+['Ditambah 5','Dikurangi 3','Dikali 3','Dibagi 2','Dikali −3','Dibagi −2'].forEach((e,i)=>{add(`<div class="s"><b>${i+1}. ${e}</b>`);Q('Hasil dari 4','Hasil dari 2');S('Tanda',['>','<']);S('Tanda berubah?',['Ya','Tidak']);add('</div>')});
+Q('Kesimpulan: tanda pertidaksamaan berubah jika kedua ruas …');
+K('Kegiatan 2: Menyelesaikan PtLSV');
+rows(['13 ≤ x + 14','−2x − 5 < 2','15 > ½x + 5'],['Langkah penyelesaian','Penyelesaian','Uji satu nilai x']);
+L('a. Gambarlah penyelesaian nomor 2 (−3,5 terletak di antara −4 dan −3)',-6,0,['-3.5']);
+Q('b. Bandingkan langkah dan hasil nomor 2 dengan menyelesaikan −2x − 5 = 2. Apa bedanya?');
+K('Kegiatan 3: Nilai Tes Nadia');
+P('Nilai 4 tes Nadia: 97, 82, 89, 99. Untuk nilai A, rata-ratanya harus 90 atau lebih. Misalkan x = nilai tes ke-5.');
+Q('a. Pertidaksamaan: (97 + 82 + 89 + 99 + x) : 5 ≥ 90. Jumlah keempat nilai pertama adalah …','b. Langkah 1 (kedua ruas dikali 5)','c. Langkah 2 (kedua ruas dikurangi jumlah keempat nilai)','d. Nilai tes ke-5 paling sedikit … Periksa dengan substitusi.');
+K('Kegiatan 4: Mobil Pick Up');
+P('Mobil pick up memuat paling berat 2.000 kg. Berat pengemudi dan kernet 150 kg. Berat 1 kotak 50 kg. Misalkan x = banyak kotak sekali jalan.');
+Q('a. Pertidaksamaan','b. Selesaikan. Paling banyak berapa kotak sekali jalan?','c. Mobil harus membawa 350 kotak. Misalkan p = banyak pengangkutan. Tulis pertidaksamaannya, tentukan paling sedikit berapa kali pengangkutan, dan jelaskan alasanmu.');
+H('Tahap 3: Menyajikan Hasil');
+P('<b>Masalah Pramuka.</b> Berapa usia kamu paling tinggi ketika masuk SMP agar 3 tahun kemudian usiamu masih di bawah 16 tahun?');
+G('Pramuka',['Variabel (lambang dan artinya)','Pertidaksamaan','Langkah penyelesaian','Jawaban']);
+P('<b>Masalah jeruk.</b> Humam punya uang Rp180.000. Harga 1 kg jeruk Rp15.000. Paling banyak berapa kg jeruk yang bisa dibeli?');
+G('Jeruk',['Variabel (lambang dan artinya)','Pertidaksamaan','Langkah penyelesaian','Jawaban']);
+H('Tahap 4: Analisis dan Evaluasi');
+Q('1. Sifat yang membuat tanda pertidaksamaan tetap','2. Sifat yang membuat tanda pertidaksamaan berbalik','3. Langkah menyelesaikan PtLSV (dengan kata-katamu)','4. Bagian yang masih sulit');
+G('Kesimpulan kelompok',['Jika kedua ruas ditambah atau dikurangi bilangan yang sama, tanda …','Jika kedua ruas dikali atau dibagi bilangan positif, tanda …','Jika kedua ruas dikali atau dibagi bilangan negatif, tanda …','Pada masalah pick up, banyak pengangkutan dibulatkan ke … karena …']);
+document.getElementById('app').innerHTML=h+'</section>';
+const pages=[...document.querySelectorAll('section')],prev=document.getElementById('prev'),next=document.getElementById('next'),info=document.getElementById('info');
+let cur=0;
+function show(i){cur=i;pages.forEach((x,j)=>x.hidden=j!==i);prev.disabled=!i;next.disabled=i===pages.length-1;info.textContent=`Halaman ${i+1} dari ${pages.length}`;scrollTo(0,0)}
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+
+const all=[...document.querySelectorAll('textarea,select')], key='lkpd5';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+show(0);
+all.forEach(t=>{t.value=saved[t.id]||'';t.oninput=()=>{saved[t.id]=t.value;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}});
+document.getElementById('pdf').onclick=()=>print();
+let armed=false;
+document.getElementById('del').onclick=e=>{
+ if(!armed){armed=true;e.target.textContent='Tekan sekali lagi untuk menghapus';return}
+ all.forEach(t=>t.value='');saved={};try{localStorage.removeItem(key)}catch(x){}
+ armed=false;e.target.textContent='Hapus semua jawaban'};
+draw();
+all.forEach(t=>t.addEventListener('input',draw));
+document.getElementById('del').addEventListener('click',draw);
+</script></body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LKPD-2 PLSV: Penjumlahan dan Pengurangan</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef4f6;--card:#fff;--ink:#12323d;--line:#a9c3cb;--acc:#0b6e77;--box:#ffd45c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2027;--card:#172e37;--ink:#e6f1f3;--line:#3d606b;--acc:#63cbd1;--box:#c99a1e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.2}h2{border-bottom:4px solid var(--acc);margin-top:40px;font-size:1.25rem}h3{font-size:1.05rem}
+.s{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0}
+label{display:block;margin:10px 0 2px}
+textarea,input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px;field-sizing:content}
+textarea{min-height:44px;resize:vertical}
+svg{width:100%;height:auto;color:var(--ink)}
+button{font:inherit;padding:10px 16px;margin:4px 8px 4px 0;border:0;border-radius:4px;background:var(--acc);color:var(--card);cursor:pointer}
+:focus-visible{outline:3px solid var(--box)}
+button:disabled{opacity:.4;cursor:default}nav{text-align:center;margin:16px 0}
+@media print{nav{display:none}section[hidden]{display:block!important}section+section{break-before:page}:root{--bg:#fff;--card:#fff;--ink:#000}button{display:none}.s{break-inside:avoid}}
+</style></head><body><main>
+<h1>LKPD-2: Menyelesaikan PLSV dengan Penjumlahan dan Pengurangan</h1>
+<p><b>Tujuan:</b> (1) menjelaskan persamaan yang ekuivalen dengan model timbangan; (2) menyelesaikan PLSV bentuk x + p = q dan x − p = q; (3) menyelesaikan masalah di lingkungan kampus yang dimodelkan menjadi PLSV.</p>
+<p><b>Petunjuk:</b> baca masalah, diskusikan, lalu tulis jawaban beserta alasannya. Waktu ± 45 menit.</p>
+<div id="app"></div>
+<nav><button id="prev">Sebelumnya</button><span id="info"></span> <button id="next">Berikutnya</button></nav>
+<p><button id="pdf">Simpan sebagai PDF</button><button id="del">Hapus semua jawaban</button></p>
+</main>
+<script>
+let n=0,f=0,h='';
+const add=s=>h+=s, H=t=>add(`${f++?'</section><section>':''}<h2>${t}</h2>`), K=t=>add(`<h3>${t}</h3>`), P=t=>add(`<p>${t}</p>`);
+const Q=(...a)=>a.forEach(t=>add(`<label for="q${n}">${t}</label><textarea id="q${n++}"></textarea>`));
+const G=(title,a)=>{add(`<div class="s"><b>${title}</b>`);Q(...a);add('</div>')};
+function scale(l,r,lb,rb,cap){
+ const pan=(x,k,box)=>{let s=`<path d="M${x} 112H${x+130}M${x+65} 20L${x} 112M${x+65} 20L${x+130} 112" fill="none" stroke="currentColor"/>`;
+  if(box)s+=`<rect x="${x+6}" y="88" width="22" height="22" fill="var(--box)"/><text x="${x+17}" y="104" text-anchor="middle" fill="#000">n</text>`;
+  for(let i=0;i<k;i++){const j=i+(box?1:0),cx=x+17+j%5*24,cy=99-Math.floor(j/5)*24;s+=`<circle cx="${cx}" cy="${cy}" r="11" fill="#9ccbf5"/><text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#000">1</text>`}
+  return s};
+ add(`<figure style="margin:8px 0"><svg viewBox="0 0 320 170" role="img" aria-label="${cap}"><path d="M75 20H245" stroke="currentColor" stroke-width="5"/><path d="M160 20L140 150H180Z" fill="#777"/>${pan(10,l,lb)}${pan(180,r,rb)}</svg><figcaption>${cap}</figcaption></figure>`)}
+
+add('<section>');
+G('Identitas kelompok',['Nama kelompok','Anggota']);
+H('Fase 1: Orientasi pada Masalah');
+P('<b>Situasi A.</b> Rina ingin membeli buku di toko buku kampus seharga Rp85.000. Uang yang sudah ia kumpulkan Rp47.000. Berapa uang yang masih harus Rina tambahkan?');
+P('<b>Situasi B.</b> Setelah membayar fotokopi Rp12.500, saldo kartu kampus Salsa tinggal Rp37.500. Berapa saldo sebelum membayar fotokopi?');
+for(const s of['A (Rina)','B (Salsa)'])G('Situasi '+s,['Diketahui','Ditanyakan']);
+Q('1. Misalkan uang yang harus Rina tambahkan adalah x. Tulis kalimat terbuka dari Situasi A.','2. Apakah mencoba nilai x satu per satu efisien untuk Situasi A? Berikan alasanmu.');
+H('Fase 2: Penyelidikan');
+K('Kegiatan 1: Timbangan Seimbang');
+P('Setiap kotak n berisi beban yang sama. Setiap bulatan bertanda 1 adalah satu beban satuan.');
+scale(1,9,true,false,'Gambar 1a. Seimbang: n + 1 = 9');
+scale(0,8,true,false,'Gambar 1b. Setelah 1 beban diambil dari kedua lengan');
+Q('a. Isi lengan kiri dan kanan sebelum beban diambil','b. Setelah 1 beban diambil dari kedua lengan, apakah tetap seimbang?','c. Isi lengan kiri dan kanan sekarang; nilai n =','d. Persamaan baru yang ekuivalen dengan n + 1 = 9');
+scale(5,5,false,false,'Gambar 2a. Seimbang');
+scale(8,8,false,false,'Gambar 2b. Setelah ditambah 3 beban di kedua lengan');
+Q('e. Apakah timbangan tetap seimbang? Mengapa?','f. Lengkapi: persamaan tetap ekuivalen jika kedua ruas … atau … dengan bilangan yang …');
+K('Kegiatan 2: Menyelesaikan Persamaan');
+P('Contoh: x + 11 = 15 → x + 11 − 11 = 15 − 11 → x = 4. Alasan: kedua ruas dikurangi 11. Periksa: 4 + 11 = 15 (benar).');
+['m + 4 = 15','6 = a − 3','x − 8 = 16','17 = p − 6'].forEach((e,i)=>G(`${i+1}. ${e}`,['Tahap penyelesaian','Alasan','Periksa (substitusi)']));
+K('Kegiatan 3: Membuat Model dan Menyelesaikan Masalah');
+for(const[s,v]of[['A (Rina)','x'],['B (Salsa)','s']])G('Situasi '+s,[`Misalkan ${v} =`,'Persamaan (model matematika)','Variabel, koefisien, dan konstanta','Penyelesaian (langkah dan alasan)',`Periksa dengan mengganti nilai ${v}`,'Jawaban']);
+H('Fase 3: Menyajikan Hasil Karya');
+for(const s of['A (Rina)','B (Salsa)'])G('Rangkuman '+s,['Persamaan','Langkah penyelesaian','Jawaban dalam konteks']);
+Q('Pada Situasi B, mengapa kedua ruas harus ditambah 12.500, bukan dikurangi?');
+H('Fase 4: Menganalisis dan Mengevaluasi');
+K('Kegiatan 4: Menemukan Kesalahan');
+P('Andi menyelesaikan x − 5 = 12 dan menulis: “x = 7, karena 12 − 5 = 7.”');
+Q('a. Periksa dengan substitusi. Apakah x = 7 membuat persamaan benar?','b. Bagian mana yang keliru?','c. Tulis penyelesaian yang benar beserta pemeriksaannya.');
+G('Kesimpulan kelompok',['Persamaan yang ekuivalen adalah …','Untuk menyelesaikan x + p = q, kedua ruas …','Untuk menyelesaikan x − p = q, kedua ruas …','Uang yang harus Rina tambahkan adalah Rp …','Saldo awal kartu Salsa adalah Rp …']);
+document.getElementById('app').innerHTML=h+'</section>';
+const pages=[...document.querySelectorAll('section')],prev=document.getElementById('prev'),next=document.getElementById('next'),info=document.getElementById('info');
+let cur=0;
+function show(i){cur=i;pages.forEach((x,j)=>x.hidden=j!==i);prev.disabled=!i;next.disabled=i===pages.length-1;info.textContent=`Halaman ${i+1} dari ${pages.length}`;scrollTo(0,0)}
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+
+const all=[...document.querySelectorAll('textarea')], key='lkpd2v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+show(0);
+all.forEach(t=>{t.value=saved[t.id]||'';t.oninput=()=>{saved[t.id]=t.value;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}});
+document.getElementById('pdf').onclick=()=>print();
+let armed=false;
+document.getElementById('del').onclick=e=>{
+ if(!armed){armed=true;e.target.textContent='Tekan sekali lagi untuk menghapus';return}
+ all.forEach(t=>t.value='');saved={};try{localStorage.removeItem(key)}catch(x){}
+ armed=false;e.target.textContent='Hapus semua jawaban'};
+</script></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LKPD-3 PLSV: Perkalian dan Pembagian</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef4f6;--card:#fff;--ink:#12323d;--line:#a9c3cb;--acc:#0b6e77;--box:#ffd45c}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2027;--card:#172e37;--ink:#e6f1f3;--line:#3d606b;--acc:#63cbd1;--box:#c99a1e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.7rem;line-height:1.2}h2{border-bottom:4px solid var(--acc);margin-top:40px;font-size:1.25rem}h3{font-size:1.05rem}
+.s{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0}
+label{display:block;margin:10px 0 2px}
+textarea,input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px;field-sizing:content}
+textarea{min-height:44px;resize:vertical}
+svg{width:100%;height:auto;color:var(--ink)}
+button{font:inherit;padding:10px 16px;margin:4px 8px 4px 0;border:0;border-radius:4px;background:var(--acc);color:var(--card);cursor:pointer}
+:focus-visible{outline:3px solid var(--box)}
+button:disabled{opacity:.4;cursor:default}nav{text-align:center;margin:16px 0}
+@media print{nav{display:none}section[hidden]{display:block!important}section+section{break-before:page}:root{--bg:#fff;--card:#fff;--ink:#000}button{display:none}.s{break-inside:avoid}}
+</style></head><body><main>
+<h1>LKPD-3: Menyelesaikan PLSV dengan Perkalian dan Pembagian</h1>
+<p><b>Petunjuk:</b> baca masalah dengan teliti, diskusikan, lalu tulis alasan pada setiap jawaban. Waktu 45 menit.</p>
+<div id="app"></div>
+<nav><button id="prev">Sebelumnya</button><span id="info"></span> <button id="next">Berikutnya</button></nav>
+<p><button id="pdf">Simpan sebagai PDF</button><button id="del">Hapus semua jawaban</button></p>
+</main>
+<script>
+let n=0,f=0,h='';
+const add=s=>h+=s, H=t=>add(`${f++?'</section><section>':''}<h2>${t}</h2>`), K=t=>add(`<h3>${t}</h3>`), P=t=>add(`<p>${t}</p>`);
+const Q=(...a)=>a.forEach(t=>add(`<label for="q${n}">${t}</label><textarea id="q${n++}"></textarea>`));
+const G=(title,a)=>{add(`<div class="s"><b>${title}</b>`);Q(...a);add('</div>')};
+add('<section>');
+G('Identitas kelompok',['Nama kelompok','Anggota']);
+H('Tahap 1: Orientasi pada Masalah');
+P('Titik lebur adalah suhu ketika zat berubah wujud dari padat menjadi cair. Titik lebur bromin −7 °C, sama dengan 1/30 kali titik lebur nitrogen. Berapa titik lebur nitrogen?');
+Q('Diketahui','Ditanyakan','Dugaan awal: titik lebur nitrogen positif atau negatif? Alasan:');
+H('Tahap 2: Penyelidikan');
+K('Kegiatan 1: Timbangan Tetap Seimbang');
+P('Timbangan tetap seimbang jika kedua lengan ditambah atau dikurangi beban yang sama. Apakah hal serupa berlaku jika kedua ruas dikali atau dibagi? Lakukan operasi pada 2x = 8 (penyelesaian x = 4).');
+['Dikali 3','Dibagi 2','Dikali −1','Dibagi 4','Dikali 0'].forEach((e,i)=>G(`${i+1}. ${e}`,['Persamaan baru','Substitusi x = 4 (benar/salah)','Ekuivalen dengan 2x = 8? (ya/tidak)']));
+Q('Kesimpulan: persamaan tetap ekuivalen jika kedua ruas dikali atau dibagi dengan bilangan …');
+K('Kegiatan 2: Menyelesaikan PLSV');
+P('Contoh: x + 11 = 15. Kedua ruas dikurangi 11, diperoleh x = 4. Bukti: 4 + 11 = 15 (benar). Untuk nomor 5, tulis jawaban sebagai pecahan atau desimal.');
+['3x = 18','x/4 = 6','4x + 9 = 29','13 − 7p = 34','(4x + 3)/5 = −2'].forEach((e,i)=>G(`${i+1}. ${e}`,['Langkah penyelesaian','Nilai variabel','Bukti: nilai ruas kiri']));
+K('Kegiatan 3: Menyusun Langkah Penyelesaian');
+P('Untuk (4x + 3)/5 = −2, pilih operasi yang tepat: dikali 5, dikurangi 3, atau dibagi 4.');
+for(const i of[1,2,3])G('Langkah '+i,['Operasi pada kedua ruas','Persamaan hasil']);
+Q('Ayo berpikir kreatif: tulis satu persamaan baru yang serupa dengan (4x + 3)/5 = −2, lalu selesaikan.');
+K('Kegiatan 4: Berapa Banyak Penyelesaiannya?');
+P('Sederhanakan, lalu tentukan banyak penyelesaian: tidak ada, tepat satu, atau tak hingga.');
+['3x + 4x = 7x','x + 2 = x + 5','2x = 8'].forEach((e,i)=>G(`${i+1}. ${e}`,['Setelah disederhanakan','Banyak penyelesaian']));
+Q('Jelaskan alasanmu untuk nomor 1 dan 2.');
+H('Tahap 3: Menyajikan Hasil');
+P('<b>Masalah titik lebur.</b> Titik lebur bromin −7 °C, yaitu 1/30 kali titik lebur nitrogen. Misalkan n = titik lebur nitrogen (°C).');
+G('Titik lebur nitrogen',['Variabel (lambang dan artinya)','Persamaan','Langkah penyelesaian','Bukti (substitusi)','Jawaban']);
+P('<b>Masalah suhu.</b> Menurut BMKG, suhu rata-rata di Papua pada Agustus 2022 adalah 25,6 °C. Rumus: C = 5/9 (F − 32). Berapa suhu itu dalam Fahrenheit?');
+G('Suhu dalam Fahrenheit',['Persamaan (substitusikan C = 25,6)','Langkah penyelesaian','Bukti (substitusi)','Jawaban']);
+H('Tahap 4: Analisis dan Evaluasi');
+Q('1. Persamaan yang ekuivalen adalah (dengan kata-katamu)','2. Sifat yang berlaku jika kedua ruas dikali atau dibagi','3. Langkah menyelesaikan PLSV (dengan kata-katamu)','4. Cara memeriksa bahwa penyelesaian sudah benar','5. Bagian yang masih sulit');
+G('Kesimpulan kelompok',['Jika kedua ruas dikali atau dibagi bilangan bukan nol yang sama, persamaan yang diperoleh …','Jika kedua ruas dikali 0, persamaan tidak ekuivalen karena …','Langkah menyelesaikan PLSV: …','Titik lebur nitrogen adalah … °C','25,6 °C sama dengan … °F']);
+document.getElementById('app').innerHTML=h+'</section>';
+const pages=[...document.querySelectorAll('section')],prev=document.getElementById('prev'),next=document.getElementById('next'),info=document.getElementById('info');
+let cur=0;
+function show(i){cur=i;pages.forEach((x,j)=>x.hidden=j!==i);prev.disabled=!i;next.disabled=i===pages.length-1;info.textContent=`Halaman ${i+1} dari ${pages.length}`;scrollTo(0,0)}
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+
+const all=[...document.querySelectorAll('textarea')], key='lkpd3';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+show(0);
+all.forEach(t=>{t.value=saved[t.id]||'';t.oninput=()=>{saved[t.id]=t.value;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}});
+document.getElementById('pdf').onclick=()=>print();
+let armed=false;
+document.getElementById('del').onclick=e=>{
+ if(!armed){armed=true;e.target.textContent='Tekan sekali lagi untuk menghapus';return}
+ all.forEach(t=>t.value='');saved={};try{localStorage.removeItem(key)}catch(x){}
+ armed=false;e.target.textContent='Hapus semua jawaban'};
+</script></body></html>
